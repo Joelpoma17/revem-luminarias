@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#34383E"><title>REVEM | Luminarias</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script type="module" crossorigin src="./assets/index-BaLaZKVd.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Bs2vSmS0.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="REVEM inicio"><img src="./revem-logo.png" alt="REVEM, energía ilimitada"></a>
+    <div class="top-actions"><span id="syncStatus" class="sync-status"><i></i>Catálogo en línea</span><button class="btn btn-outline" id="adminOpen">Administrar</button></div>
+  </header>
+  <main class="layout">
+    <aside class="catalog-panel">
+      <div class="catalog-heading"><div><p class="kicker">CATÁLOGO</p><h1>Luminarias</h1></div><span id="count" class="count">—</span></div>
+      <label class="search"><span>⌕</span><input id="search" type="search" placeholder="Buscar luminaria"></label>
+      <div id="productList" class="product-list" aria-live="polite"></div>
+      <p class="panel-foot">REVEM · energía ilimitada</p>
+    </aside>
+    <section class="product-view">
+      <div class="product-toolbar"><div><p class="kicker" id="productCategory">ILUMINACIÓN</p><h2 id="productName">Forma colgante</h2><p class="sku" id="productSku">REV-001 · Pieza de muestra</p></div><button id="share" class="share-button" aria-label="Compartir con código QR">▦ <span>Compartir</span></button></div>
+      <div class="stage"><model-viewer id="viewer" src="./luminaria.glb" alt="Luminaria REVEM en vista 3D" camera-controls auto-rotate shadow-intensity="1.1" exposure="1.05" ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" ar-placement="floor"><button slot="ar-button" class="ar-button">Ver en mi espacio <span>↗</span></button></model-viewer><div class="stage-badge">VISTA 3D <span>·</span> REALIDAD AUMENTADA</div><div class="drag-hint">Arrastra para girar <b>·</b> Pellizca para acercar</div></div>
+      <div class="product-meta"><div class="description" id="productDescription">Una forma esencial que transforma la luz en un gesto cálido y sereno. Explora la pieza y pruébala en tu espacio.</div><div class="measurements"><div><b id="dimWidth">32 cm</b><small>Ancho</small></div><div><b id="dimHeight">76 cm</b><small>Alto</small></div><div><b id="dimDepth">32 cm</b><small>Fondo</small></div></div></div>
+      <p class="mobile-note">En Android, abre esta página en Chrome. Para usar realidad aumentada, el teléfono debe ser compatible con ARCore.</p>
+    </section>
+  </main>
+  <dialog id="adminDialog" class="dialog"><form method="dialog" class="dialog-card"><button class="dialog-close" aria-label="Cerrar">×</button><p class="kicker">ÁREA REVEM</p><h2>Administrar catálogo</h2><p class="dialog-intro">Inicia sesión para ingresar nuevas luminarias.</p><label>Correo electrónico<input id="adminEmail" type="email" autocomplete="username" required></label><label>Contraseña<input id="adminPassword" type="password" autocomplete="current-password" required></label><button type="button" class="btn btn-outline code-toggle" id="showEmailCode">Ya tengo un código</button><label id="emailCodeField" class="hidden">Código recibido por correo<input id="emailCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000"></label><p id="authMessage" class="form-message" role="status"></p><div class="form-actions"><button type="button" class="btn btn-outline" id="registerAdmin">Crear acceso</button><button type="button" class="btn btn-outline hidden" id="resendEmailCode">Reenviar código</button><button type="button" class="btn btn-outline hidden" id="verifyEmail">Verificar correo</button><button type="button" class="btn btn-green" id="signIn">Iniciar sesión</button></div></form></dialog>
+  <dialog id="productDialog" class="dialog"><form id="productForm" class="dialog-card form-wide"><button type="button" class="dialog-close" id="closeProduct" aria-label="Cerrar">×</button><p class="kicker">NUEVO PRODUCTO</p><h2>Ingresar luminaria</h2><div class="form-grid"><label>Nombre de la luminaria<input name="name" required maxlength="120" placeholder="Ej. Colgante Aura"></label><label>Código / referencia<input name="sku" maxlength="80" placeholder="Ej. REV-002"></label><label class="span-2">Descripción<textarea name="description" rows="3" maxlength="1000" placeholder="Material, acabado y características"></textarea></label><label>Ancho (cm)<input name="width_cm" type="number" min="1" step="0.1" required></label><label>Alto (cm)<input name="height_cm" type="number" min="1" step="0.1" required></label><label>Fondo (cm)<input name="depth_cm" type="number" min="1" step="0.1" required></label><label>Categoría<input name="category" maxlength="80" placeholder="Colgante, mesa, pared…"></label><label>Modelo 3D (.glb)<input name="model" type="file" accept=".glb,model/gltf-binary" required></label><label>Foto del producto (opcional)<input name="image" type="file" accept="image/png,image/jpeg,image/webp"></label></div><p class="upload-hint">Carga el archivo GLB con unidades en metros para mantener la escala real en AR.</p><p id="productMessage" class="form-message" role="status"></p><div class="form-actions"><button type="button" class="btn btn-outline" id="cancelProduct">Cancelar</button><button type="submit" class="btn btn-green" id="saveProduct">Guardar luminaria</button></div></form></dialog>
+  <dialog id="qrDialog" class="dialog"><div class="dialog-card qr-card"><button type="button" class="dialog-close" id="closeQr" aria-label="Cerrar">×</button><p class="kicker">COMPARTIR</p><h2>Prueba la luminaria</h2><p class="dialog-intro">Escanea este código con la cámara del teléfono para abrir esta pieza.</p><div id="qr" class="qrbox"></div><p class="qr-url" id="qrUrl"></p><button type="button" class="btn btn-outline" id="copyLink">Copiar enlace</button></div></dialog>
+</body>
+</html>

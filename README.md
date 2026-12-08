@@ -1,1 +1,1 @@
-# revem-luminarias
+# Sitio web REVEM`n`nCatálogo de luminarias con visualización 3D y realidad aumentada, preparado para GitHub Pages.`n`nEste paquete contiene solo los archivos públicos de la página. No incluye credenciales privadas del backend.
